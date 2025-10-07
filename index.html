@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sorting Simulator</title>
+<style>
+  :root{ --bg:#0f1724; --panel:#0b1220; --accent:#60a5fa; --muted:#9aa9c7; --bar:#60a5fa; }
+  body{ margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,Arial; background:linear-gradient(180deg,#07102a, #071426); color:#e6eef8; }
+  .app{ display:grid; grid-template-columns:320px 1fr; gap:18px; height:100vh; padding:18px; box-sizing:border-box; }
+  .panel{ background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:12px; padding:16px; box-shadow: 0 6px 20px rgba(3,8,23,0.6); }
+  .controls h2{ margin:0 0 8px 0; font-size:16px; color:var(--accent); }
+  label{ display:block; font-size:13px; color:var(--muted); margin:8px 0 6px; }
+  select,input[type=range],button,input[type=number] { width:100%; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:inherit; box-sizing:border-box; }
+  .row{ display:flex; gap:8px; }
+  button{ cursor:pointer; background:var(--accent); border:none; font-weight:600; color:#04203b; padding:10px 12px; }
+  button.secondary{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted); font-weight:600; }
+  .metrics{ margin-top:12px; font-size:13px; color:var(--muted); }
+  canvas{ width:100%; height:100%; display:block; border-radius:12px; }
+  .small{ font-size:12px; color:var(--muted); }
+  footer{ margin-top:12px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="panel controls">
+    <h2>Sorting Simulator</h2>
+
+    <label>Algorithm</label>
+    <select id="algoSelect">
+      <option>Bubble</option>
+      <option>Selection</option>
+      <option>Insertion</option>
+      <option>Merge</option>
+      <option>Quick</option>
+      <option>Heap</option>
+    </select>
+
+    <label>Array size</label>
+    <input id="sizeInput" type="number" min="5" max="300" value="80">
+
+    <label>Speed (ms per step)</label>
+    <input id="speedRange" type="range" min="1" max="200" value="20">
+
+    <div style="margin-top:10px;" class="row">
+      <button id="randBtn" class="secondary">Randomize</button>
+      <button id="sortedBtn" class="secondary">Sorted</button>
+    </div>
+
+    <div style="margin-top:10px;" class="row">
+      <button id="startBtn">Start</button>
+      <button id="pauseBtn" class="secondary">Pause</button>
+      <button id="stepBtn" class="secondary">Step</button>
+    </div>
+
+    <div class="metrics">
+      <div>Comparisons: <span id="compCount">0</span></div>
+      <div>Swaps: <span id="swapCount">0</span></div>
+      <div>State: <span id="stateText">idle</span></div>
+    </div>
+
+    <footer>
+      Tip: use Step to follow each operation. Add more algorithms or side-by-side comparisons later.
+    </footer>
+  </div>
+
+  <div class="panel" style="padding:12px;">
+    <canvas id="canvas"></canvas>
+  </div>
+</div>
+<script src = "index.js"></script>
+</body>
+</html>
